@@ -1,0 +1,2 @@
+- https://www.unicode.org/Public/16.0.0/ucd/UnicodeData.txt
+- https://www.unicode.org/Public/16.0.0/ucd/SpecialCasing.txt

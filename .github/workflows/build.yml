@@ -1,0 +1,32 @@
+name: build
+
+permissions:
+  contents: write
+
+on:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - "main"
+  pull_request:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -CeEuo pipefail {0}
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: build
+        run: |
+          bash download.sh
+      - name: release
+        uses: ncipollo/release-action@v1
+        with:
+          tag: nightly
+          artifacts: "*.txt"
+          allowUpdates: true
